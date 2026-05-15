@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+.content-area,
+router-outlet + * {
+  display: block;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.sidebar-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor !important;
+}
+.sidebar-icon svg path,
+.sidebar-icon svg circle,
+.sidebar-icon svg rect,
+.sidebar-icon svg polygon {
+  fill: inherit !important;
+}
+
+/* ============================================================
+   DARK MODE
+   ============================================================
+   Strategie: CSS-Variablen-Override. Komponenten nutzen
+   weiterhin nur Light-Mode-Klassen — die Variablen-Werte
+   werden hier umgeschrieben.
+
+   --color-white wird NICHT umdefiniert (sonst wird text-white
+   auf Buttons zur Card-Farbe). Stattdessen wird bg-white per
+   Attribute-Selector gezielt überschrieben.
+
+   Hierarchie:
+     bg-page (slate-50)   = #0f172a  (am dunkelsten)
+     bg-card  (white)     = #1e293b  (heller als Page)
+     bg-subtle/muted      = #162033 / #334155
+   ============================================================ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  /* Slate-Skala (white bleibt unverändert!) */
+  --color-slate-50: #0f172a;
+  --color-slate-100: #162033;
+  --color-slate-200: #334155;
+  --color-slate-300: #475569;
+  --color-slate-400: #64748b;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #cbd5e1;
+  --color-slate-700: #e2e8f0;
+  --color-slate-800: #f1f5f9;
+  --color-slate-900: #f8fafc;
+
+  /* Rot: Button-BG kräftig, Text bleibt weiß */
+  --color-red-50: rgba(239, 68, 68, 0.12);
+  --color-red-100: rgba(239, 68, 68, 0.18);
+  --color-red-200: rgba(239, 68, 68, 0.3);
+  --color-red-500: #dc2626;
+  --color-red-600: #ef4444;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+
+  --color-rose-50: rgba(244, 63, 94, 0.12);
+  --color-rose-100: rgba(244, 63, 94, 0.18);
+  --color-rose-200: rgba(244, 63, 94, 0.3);
+  --color-rose-500: #fb7185;
+  --color-rose-600: #f43f5e;
+  --color-rose-700: #fda4af;
+  --color-rose-800: #fecdd3;
+
+  /* *-800-Texte auf *-100-BGs auf 500er-Werte gezogen für Kontrast */
+  --color-green-50: rgba(34, 197, 94, 0.12);
+  --color-green-100: rgba(34, 197, 94, 0.18);
+  --color-green-200: rgba(34, 197, 94, 0.3);
+  --color-green-500: #4ade80;
+  --color-green-600: #4ade80;
+  --color-green-700: #86efac;
+  --color-green-800: #4ade80;
+
+  --color-orange-50: rgba(249, 115, 22, 0.12);
+  --color-orange-100: rgba(249, 115, 22, 0.18);
+  --color-orange-200: rgba(249, 115, 22, 0.3);
+  --color-orange-500: #fb923c;
+  --color-orange-600: #fb923c;
+  --color-orange-700: #fdba74;
+  --color-orange-800: #fb923c;
+
+  --color-amber-50: rgba(245, 158, 11, 0.12);
+  --color-amber-100: rgba(245, 158, 11, 0.18);
+  --color-amber-200: rgba(245, 158, 11, 0.3);
+  --color-amber-500: #fbbf24;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fbbf24;
+
+  --color-yellow-50: rgba(234, 179, 8, 0.12);
+  --color-yellow-100: rgba(234, 179, 8, 0.18);
+  --color-yellow-200: rgba(234, 179, 8, 0.3);
+  --color-yellow-700: #fde047;
+
+  --color-purple-50: rgba(168, 85, 247, 0.12);
+  --color-purple-100: rgba(168, 85, 247, 0.18);
+  --color-purple-200: rgba(168, 85, 247, 0.3);
+  --color-purple-700: #d8b4fe;
+  --color-purple-800: #d8b4fe;
+
+  --color-blue-50: rgba(59, 130, 246, 0.12);
+  --color-blue-100: rgba(59, 130, 246, 0.18);
+  --color-blue-200: rgba(59, 130, 246, 0.3);
+  --color-blue-700: #93c5fd;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   BG-WHITE → CARD-FARBE (gezielt, ohne text-white zu kapern)
+   ============================================================ */
+.dark .bg-white {
+  background-color: #1e293b !important;
+}
+.dark .hover\:bg-white:hover {
+  background-color: #1e293b !important;
+}
+
+/* ============================================================
+   PRIMARY-FARBE — egeplast Blau bleibt #006db7
+   ============================================================ */
+
+.dark [class*="bg-[#006db7]"] {
+  background-color: #006db7 !important;
+}
+.dark [class*="hover:bg-[#005a99]"]:hover {
+  background-color: #0080d4 !important;
+}
+
+/* Primary-Light Akzent-BG: Tint */
+.dark [class*="bg-[#e0f2fe]"] {
+  background-color: rgba(0, 109, 183, 0.22) !important;
+}
+.dark [class*="hover:bg-[#cce4f7]"]:hover {
+  background-color: rgba(0, 109, 183, 0.32) !important;
+}
+.dark [class*="hover:bg-[#e0f2fe]"]:hover {
+  background-color: rgba(0, 109, 183, 0.22) !important;
+}
+
+/* Akzent-Text auf Tint-BG */
+.dark [class*="text-[#006db7]"] {
+  color: #7dc1e8 !important;
+}
+.dark [class*="hover:text-[#006db7]"]:hover {
+  color: #7dc1e8 !important;
+}
+
+/* Border */
+.dark [class*="border-[#006db7]"] {
+  border-color: #4da3d9 !important;
+}
+.dark [class*="border-[#006db7]/30"] {
+  border-color: rgba(77, 163, 217, 0.4) !important;
+}

@@ -1,0 +1,160 @@
+<div
+  class="h-full bg-white border-r border-slate-200 flex flex-col py-4 transition-all duration-200"
+  [class]="collapsed ? 'w-14' : 'w-60'"
+>
+  <div class="px-2 flex justify-end flex-shrink-0 mb-2">
+    <button
+      (click)="collapsed = !collapsed"
+      class="cursor-pointer w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-[#006db7] hover:bg-[#e0f2fe] transition-colors"
+      [title]="collapsed ? 'Sidebar ausklappen' : 'Sidebar einklappen'"
+    >
+      <svg
+        class="w-5 h-5 transition-transform duration-200"
+        [class.rotate-180]="collapsed"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="flex-1 overflow-y-auto min-h-0">
+    <div class="flex flex-col">
+      <ng-container
+        *ngTemplateOutlet="navList; context: { $implicit: visibleElements(), depth: 0 }"
+      ></ng-container>
+    </div>
+  </div>
+
+  <ng-template #navList let-items let-depth="depth">
+    @for (el of items; track el.title + (el.link ?? '')) {
+    <div
+      class="relative select-none"
+      [class]="collapsed ? 'px-1' : 'px-3'"
+      [class.mt-1]="depth === 0 && !$first"
+    >
+      @if (!collapsed && depth > 0) {
+      <div
+        class="absolute top-0 bottom-0 w-px bg-slate-300"
+        [style.left.px]="16 + (depth - 1) * 16"
+      ></div>
+      } @if (!collapsed && depth > 0) {
+      <div
+        class="absolute h-px bg-slate-300"
+        [style.left.px]="16 + (depth - 1) * 16"
+        [style.width.px]="8"
+        style="top: 50%; transform: translateY(-50%)"
+      ></div>
+      }
+
+      <div
+        (click)="onItemClick(el, $event)"
+        class="group/nav relative flex items-center gap-3 rounded-lg transition-colors cursor-pointer"
+        [class]="
+            isItemActive(el)
+              ? 'bg-[#e0f2fe]'
+              : depth === 0 && isBranchActive(el)
+                ? 'bg-slate-100'
+                : 'hover:bg-slate-50'
+          "
+        [class.py-2]="depth === 0"
+        [class.py-1.5]="depth > 0"
+        [class.px-3]="!collapsed"
+        [class.justify-center]="collapsed"
+        [style.margin-left.px]="collapsed || depth === 0 ? null : depth * 16"
+        [title]="collapsed ? el.title : ''"
+      >
+        <span
+          class="w-5 h-5 flex items-center justify-center transition-colors sidebar-icon flex-shrink-0"
+          [style.color]="
+              isItemActive(el) ? '#006db7' : isBranchActive(el) ? '#475569' : '#94a3b8'
+            "
+          [style.fill]="isItemActive(el) ? '#006db7' : isBranchActive(el) ? '#475569' : '#94a3b8'"
+          [innerHTML]="sanitizeIcon(el.icon)"
+        ></span>
+
+        @if (!collapsed) {
+        <span
+          class="flex-1 text-sm transition-colors truncate"
+          [class]="
+                isItemActive(el)
+                  ? 'font-bold text-[#006db7]'
+                  : isBranchActive(el)
+                    ? 'font-semibold text-slate-800'
+                    : 'font-medium text-slate-700'
+              "
+          >{{ el.title }}</span
+        >
+
+        @if (hasChildren(el)) {
+        <span
+          class="w-4 h-4 flex items-center justify-center flex-shrink-0 transition-colors"
+          [class]="isBranchActive(el) ? 'text-slate-500' : 'text-slate-400'"
+        >
+          <svg
+            class="w-4 h-4 transition-transform duration-200"
+            [class.rotate-90]="isExpanded(el)"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M10 17l5-5-5-5v10z" />
+          </svg>
+        </span>
+        } }
+      </div>
+
+      @if (isBranchActive(el) && !collapsed) {
+      <div
+        class="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-[#006db7] rounded-l-full"
+      ></div>
+      }
+    </div>
+
+    @if (!collapsed && hasChildren(el) && isExpanded(el)) {
+    <ng-container
+      *ngTemplateOutlet="navList; context: { $implicit: el.children, depth: depth + 1 }"
+    ></ng-container>
+    } }
+  </ng-template>
+
+  <!-- Einstellungen (fix unten) -->
+  <div
+    class="flex-shrink-0 border-t border-slate-100 pt-2 mt-2"
+    [class]="collapsed ? 'px-1' : 'px-3'"
+  >
+    <a
+      routerLink="/einstellungen"
+      routerLinkActive
+      #einstellungenLink="routerLinkActive"
+      [title]="collapsed ? 'Einstellungen' : ''"
+      class="cursor-pointer flex items-center gap-3 w-full rounded-lg py-2 transition-colors no-underline"
+      [class]="
+        einstellungenLink.isActive
+          ? 'bg-[#e0f2fe] text-[#006db7]'
+          : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700'
+      "
+      [class.px-3]="!collapsed"
+      [class.justify-center]="collapsed"
+    >
+      <span
+        class="w-5 h-5 flex items-center justify-center sidebar-icon flex-shrink-0"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          class="w-5 h-5"
+        >
+          <path
+            d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.09-.16-.26-.25-.44-.25-.06 0-.12.01-.17.03l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.06-.02-.12-.03-.18-.03-.17 0-.34.09-.43.25l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.09.16.26.25.44.25.06 0 .12-.01.17-.03l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.06.02.12.03.18.03.17 0 .34-.09.43-.25l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"
+          />
+        </svg>
+      </span>
+      @if (!collapsed) {
+      <span class="text-sm font-medium truncate">Einstellungen</span>
+      }
+    </a>
+  </div>
+
+</div>

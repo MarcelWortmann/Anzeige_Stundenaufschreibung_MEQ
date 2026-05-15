@@ -1,0 +1,41 @@
+<header
+  class="fixed top-0 left-0 z-50 flex items-center justify-between w-full px-8 py-2 bg-white border-b h-fit border-slate-200 shadow-2xs"
+>
+  <div class="flex items-center gap-3">
+    <img src="assets/images/Logo_querHR.png" alt="egeplast" class="hidden h-9 lg:block" />
+    <img src="assets/images/egeplastlogo.png" alt="egeplast" class="h-10 lg:hidden" />
+    <span class="text-sm font-medium text-slate-500 lg:text-lg border-l pl-3 border-slate-200"
+      >Anzeige Stundenaufschreibung und MEQ</span
+    >
+  </div>
+
+  <div class="flex items-center gap-6">
+    <nav class="hidden gap-6 lg:flex">
+      @for (item of navItems; track item.label) {
+        <a [href]="item.url" target="_blank" class="flex items-center gap-2 group">
+          <div
+            class="w-6 h-6 rounded bg-[#e0f2fe] flex items-center justify-center group-hover:bg-[#006db7] transition-colors"
+          >
+            <svg
+              class="w-4 h-4 text-[#006db7] group-hover:text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                [attr.d]="item.iconPath"
+              ></path>
+            </svg>
+          </div>
+          <span class="text-sm transition-colors text-slate-600 group-hover:text-[#006db7]">{{
+            item.label
+          }}</span>
+        </a>
+      }
+    </nav>
+
+  </div>
+</header>

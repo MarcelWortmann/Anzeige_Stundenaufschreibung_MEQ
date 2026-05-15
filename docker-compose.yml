@@ -1,0 +1,24 @@
+services:
+
+  # Build: docker compose build --build-arg c=development frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: ./anzeige-stundenaufschreibung-meq-frontend/Dockerfile
+      args:
+        c: production
+    container_name: anzeige-stundenaufschreibung-meq-frontend
+    ports:
+      - "127.0.0.1:17001:80"
+    restart: always
+    networks:
+      - anzeige-stundenaufschreibung-meq_network
+
+
+volumes:
+  anzeige-stundenaufschreibung-meq-postgres-data:
+    driver: local
+
+networks:
+  anzeige-stundenaufschreibung-meq_network:
+    driver: bridge
